@@ -1,11 +1,13 @@
 ---
 name: photo-to-3d
-description: Cria bichos 3D low poly para Roblox, da folha de vistas em IA até o modelo leve, em partes animáveis e com variações de cor. Usar ao gerar, reduzir, consertar ou importar um animal 3D.
+description: Cria bichos 3D low poly para jogos em qualquer motor, da folha de vistas em IA até o modelo leve, em partes animáveis e com variações de cor. Usar ao gerar, reduzir, consertar ou importar um animal 3D.
 ---
 
-# Bichos 3D low poly para Roblox
+# Bichos 3D low poly para jogos
 
-Fluxo completo: folha de vistas (IA de imagem) → recortes → modelo 3D por IA (multivistas) → conserto e redução no Blender → partes e juntas → variações de cor → envio → montagem no Roblox.
+Fluxo completo: folha de vistas (IA de imagem) → recortes → modelo 3D por IA (multivistas) → conserto e redução no Blender → partes e juntas → variações de cor → exportação → montagem no motor do jogo.
+
+Serve para qualquer motor que importe GLB ou FBX (Roblox, Unity, Godot, Unreal, web). Os valores vêm de um jogo feito no Roblox; nos outros motores o fluxo ainda não foi testado, então confirme os limites do seu. O que é só do Roblox está na seção 10.
 
 Faça **um bicho por vez** e mostre o resultado em cada ponto marcado com **[OK]** antes de seguir. Leve o primeiro bicho até o jogo antes de produzir em série: erro de escala, eixo ou textura só aparece lá.
 
@@ -17,7 +19,7 @@ Esta skill não traz scripts prontos. Escreva os scripts de Blender para o caso 
 - O desenho ganha: não alise a ponto de "derreter" facetas, olhos e marcas.
 - A cara do modelo leve precisa ser igual à do original: olho, nariz, focinho, orelha e marcas.
 - Avalie com sinceridade: aponte os defeitos antes dos elogios.
-- Peça autorização antes de enviar qualquer coisa à conta Roblox da pessoa.
+- Peça autorização antes de enviar qualquer coisa a uma conta ou loja da pessoa.
 
 ## 1. Escolher o bicho
 
@@ -25,7 +27,7 @@ Esta skill não traz scripts prontos. Escreva os scripts de Blender para o caso 
 - Quadrúpedes são os mais fáceis de animar. Cobras são difíceis de modelar e animar.
 - Pernas muito finas (caranguejo, ave pernalta) costumam sair quebradas do gerador 3D.
 - Use a cor que o público já associa ao bicho, mesmo que a real seja outra.
-- Confira se o filtro de texto do Roblox censura o nome.
+- Se a plataforma tiver filtro de texto, confira se ele censura o nome.
 
 ## 2. Folha de vistas
 
@@ -106,7 +108,7 @@ Metas de triângulos do bicho inteiro:
 | Galhada ou muitos detalhes | 4.000 |
 | Com a cabeça do original | teto de 3.500 a 4.000 |
 
-Perto de mil triângulos o resultado ficou feio até em bicho pequeno. O limite do Roblox é de 20 mil por malha, mas vários bichos aparecem juntos: o orçamento é o do celular fraco.
+Perto de mil triângulos o resultado ficou feio até em bicho pequeno. Vários bichos aparecem juntos na tela, então o orçamento é o do aparelho mais fraco que o jogo atende. Para PC ou bicho visto de muito perto, dá para subir.
 
 Use Cycles na CPU para as fotos. O Workbench travou sem janela no nosso caso.
 
@@ -133,35 +135,41 @@ Uma variação é o mesmo modelo com outra textura, sem malha nova.
 
 Mostre normal e variações lado a lado, de frente e de costas. **[OK]**
 
-## 8. Exportar e enviar
+## 8. Exportar
 
-- Apague as cores de vértice antes de exportar: elas multiplicam a textura e escurecem o bicho no jogo.
-- Exporte um GLB com as partes nomeadas e um JSON com os pontos de giro.
-- Envie pelo Studio ou pelo Open Cloud: `POST https://apis.roblox.com/assets/v1/assets`, modelo como `Model` e textura como `Image`, até 20 MB por arquivo. Consulte `GET /assets/v1/operations/{operationId}` até terminar e leia `moderationState`.
-- Um arquivo por vez. Se algo for recusado, pare e avise a pessoa; não reenvie igual.
-- Nunca escreva a chave de API em script, log ou repositório. Leia de variável de ambiente.
-- "Approved" não garante que a conta nunca receba aviso. Evite silhuetas que possam ser lidas como violência ou anatomia.
-- Guarde os IDs devolvidos num JSON.
+- Apague as cores de vértice antes de exportar: elas podem multiplicar a textura e escurecer o bicho no jogo.
+- Exporte um GLB (ou FBX, se o motor preferir) com as partes nomeadas e um JSON com os pontos de giro.
+- Evite silhuetas que possam ser lidas como violência ou anatomia, principalmente em jogo para crianças.
 
-Documentação: https://create.roblox.com/docs/cloud/guides/usage-assets
+## 9. Montar no motor
 
-## 9. Montar no Roblox
+Salve uma cópia do projeto e teste com um bicho só.
 
-Salve uma cópia do lugar e teste com um bicho só.
-
-- Um `Model` por bicho, com `PrimaryPart` no corpo.
-- Se a animação for por `CFrame`, deixe as partes ancoradas e sem colisão.
-- Guarde em atributos o tipo de animação (quadrúpede, pulo, ave), o ponto de giro de cada parte e os IDs das texturas de variação.
-- No nosso fluxo, o ponto `(x, y, z)` do Blender virou `(-x, z, y)` no Roblox. Confirme com uma perna antes de aplicar em tudo.
-- Use o material `Plastic`. O `SmoothPlastic` deixou os bichos com cara de balão.
-- Pré-carregue as texturas com `ContentProvider:PreloadAsync`, senão o bicho aparece cinza na primeira vez.
+- Confira escala e eixos primeiro. O Blender usa Z para cima; muitos motores usam Y. Teste o ponto de giro com uma perna antes de aplicar em tudo.
+- Use um material fosco. Brilho deixa o bicho com cara de plástico ou balão.
+- Pré-carregue as texturas, senão o bicho pode aparecer sem pintura na primeira vez.
+- Guarde junto do modelo o tipo de animação (quadrúpede, pulo, ave), o ponto de giro de cada parte e as texturas de variação.
 - O ID interno do bicho nunca muda depois que há saves de jogadores. O nome mostrado pode mudar.
+
+## 10. Só para Roblox (opcional)
+
+Pule esta seção em outros motores.
+
+- **Limite:** 20 mil triângulos por malha.
+- **Envio:** pelo Studio ou pelo Open Cloud, `POST https://apis.roblox.com/assets/v1/assets`, modelo como `Model` e textura como `Image`, até 20 MB por arquivo. Consulte `GET /assets/v1/operations/{operationId}` até terminar e leia `moderationState`. Veja a [documentação](https://create.roblox.com/docs/cloud/guides/usage-assets).
+- Um arquivo por vez. Se algo for recusado, pare e avise a pessoa; não reenvie igual. "Approved" não garante que a conta nunca receba aviso.
+- Nunca escreva a chave de API em script, log ou repositório. Leia de variável de ambiente.
+- Guarde os IDs devolvidos num JSON.
+- **Montagem:** um `Model` por bicho, com `PrimaryPart` no corpo. Se a animação for por `CFrame`, deixe as partes ancoradas e sem colisão. Guarde os dados do bicho em atributos.
+- **Eixos:** no nosso fluxo, o ponto `(x, y, z)` do Blender virou `(-x, z, y)`.
+- **Material:** `Plastic`. O `SmoothPlastic` deixou os bichos brilhantes demais.
+- **Texturas:** pré-carregue com `ContentProvider:PreloadAsync`.
 
 ## Conferência final
 
 - [ ] Frente, costas e rosto iguais ao original, sem buraco nem parte a mais
 - [ ] Partes girando sem abrir fenda
 - [ ] Normal e variações com textura em todas as partes
-- [ ] Tamanho certo ao lado de um avatar
+- [ ] Tamanho certo ao lado do personagem do jogador
 - [ ] Nenhum erro no console
-- [ ] Taxa de quadros boa com muitos bichos na tela, em celular real
+- [ ] Taxa de quadros boa com muitos bichos na tela, no aparelho mais fraco que o jogo atende
