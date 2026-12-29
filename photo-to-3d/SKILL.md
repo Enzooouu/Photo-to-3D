@@ -1,9 +1,11 @@
 ---
 name: photo-to-3d
-description: Cria bichos 3D low poly para jogos em qualquer motor, da folha de vistas em IA até o modelo leve, em partes animáveis e com variações de cor. Usar ao gerar, reduzir, consertar ou importar um animal 3D.
+description: Cria bichos 3D low poly facetados (faces aparecendo) para jogos em qualquer motor, da folha de vistas em IA até o modelo leve, em partes animáveis e com variações de cor. Usar ao gerar, reduzir, consertar ou importar um animal 3D.
 ---
 
 # Bichos 3D low poly para jogos
+
+**Feita principalmente para modelos low poly facetados, com as faces aparecendo.** Para modelo realista ou liso, os prompts, as metas de triângulos e o acabamento daqui não servem direto.
 
 Fluxo completo: folha de vistas (IA de imagem) → recortes → modelo 3D por IA (multivistas) → conserto e redução no Blender → partes e juntas → variações de cor → exportação → montagem no motor do jogo.
 

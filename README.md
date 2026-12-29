@@ -1,10 +1,12 @@
 # photo-to-3d: bichos 3D para jogos
 
+**Feita principalmente para modelos low poly facetados, daqueles com as faces aparecendo.**
+
 Skill para o Claude com um fluxo de criação de animais 3D low poly para jogos: folha de vistas em IA, geração do modelo, conserto e redução no Blender, corte em partes para animar, variações de cor, exportação e montagem no jogo.
 
 Serve para qualquer motor que importe GLB ou FBX. Foi usado de verdade num jogo no Roblox, que tem uma seção opcional própria; em Unity, Godot, Unreal e web ainda não foi testado.
 
-*A Claude skill (in Portuguese) for making low poly 3D animals for any game engine, from AI reference sheets to a light, animatable model.*
+*A Claude skill (in Portuguese) for making faceted low poly 3D animals (visible flat faces) for any game engine, from AI reference sheets to a light, animatable model.*
 
 ## Instalar
 
