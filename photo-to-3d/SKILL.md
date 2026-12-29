@@ -69,7 +69,9 @@ Recorte com caixas definidas à mão, uma imagem por vista:
 
 ## 3. Gerar o 3D
 
-Usamos o Hunyuan 3D no modo multivistas, com **50 mil faces** e **textura 2K**. Confira os dois valores antes de gerar: um pedido com a configuração errada volta com milhões de faces. Exporte em GLB.
+Se a pessoa já tem um gerador de 3D por imagens, use o dela, de preferência um que aceite várias vistas. **Se não tem, use o [Hunyuan 3D](https://3d.hunyuan.tencent.com)**, da Tencent. Sem ferramenta que acesse o site, peça para a pessoa subir os recortes e mandar o GLB de volta.
+
+Foi com o Hunyuan que este fluxo foi feito: modo multivistas, com **50 mil faces** e **textura 2K**. Confira os dois valores antes de gerar: um pedido com a configuração errada volta com milhões de faces. Exporte em GLB.
 
 ## 4. Inspecionar o GLB
 

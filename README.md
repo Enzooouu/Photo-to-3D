@@ -19,7 +19,7 @@ Depois é só pedir, por exemplo: "faz uma capivara 3D pro meu jogo".
 ## O que você precisa
 
 - um gerador de imagem
-- um gerador de 3D por imagens que aceite várias vistas (usamos o Hunyuan 3D)
+- um gerador de 3D por imagens que aceite várias vistas. Não tem um? Use o [Hunyuan 3D](https://3d.hunyuan.tencent.com), que é o que a gente usou
 - Blender
 - o motor do seu jogo
 
